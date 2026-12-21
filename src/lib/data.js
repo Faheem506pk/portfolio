@@ -122,7 +122,7 @@ export const Mydata = {
       Name: "Cinematic Vistas",
       Description: "A modern movie browsing platform with responsive design, search functionality, and dynamic content integration.",
       Tech: ["React", "TypeScript", "Tailwind CSS", "TMDB API"],
-      GitHub: "https://github.com/faheem506pk/cinematic-vistas",
+      GitHub: "https://github.com/Faheem506pk/cinematic_vistas",
       Live: "https://cinematic-vistas.vercel.app",
       Featured: false,
       Year: "2024"
