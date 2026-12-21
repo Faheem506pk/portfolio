@@ -50,10 +50,13 @@ export function Navbar() {
           className="mr-8 flex items-center gap-3"
           onClick={handleNavClick}
         >
-          <img src="/assets/mylogo/mfi-mark-light.svg" alt="" width={45} height={28} className="h-7 w-auto dark:hidden" />
-          <img src="/assets/mylogo/mfi-mark-dark.svg" alt="" width={45} height={28} className="hidden h-7 w-auto dark:block" />
-          <span className="hidden font-display text-base font-bold tracking-tight text-foreground xl:inline">
-            Muhammad Faheem Iqbal
+          <img src="/assets/mylogo/mfi-mark-light.svg" alt="" width={58} height={36} className="h-9 w-auto dark:hidden" />
+          <img src="/assets/mylogo/mfi-mark-dark.svg" alt="" width={58} height={36} className="hidden h-9 w-auto dark:block" />
+          {/* Stacked, spaced capitals read as a logo lockup and are narrower than the one-line name, so the name can
+              show from large screens up. */}
+          <span className="hidden flex-col leading-[1.15] lg:flex">
+            <span className="font-display text-[0.8125rem] font-bold uppercase tracking-[0.18em] text-foreground">Muhammad</span>
+            <span className="font-display text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-foreground/65">Faheem Iqbal</span>
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">

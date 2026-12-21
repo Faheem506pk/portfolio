@@ -175,7 +175,7 @@
     padding-inline: 3rem;
   }
   @media (width >= 1400px) {
-    max-width: 1400px;
+    max-width: 87.5rem; /* 1400px at the normal root size, and it grows with the root size on big screens */
   }
 }
 
@@ -397,3 +397,25 @@ body {
 .markdown-body .hljs-deletion { color: oklch(0.68 0.2 20); }
 .markdown-body .hljs-emphasis { font-style: italic; }
 .markdown-body .hljs-strong { font-weight: 700; }
+
+/* Big screens: scale the whole interface with the screen. Without this, a 4K or ultrawide monitor shows a narrow
+   strip of content in the middle with a lot of empty space. Everything is sized in rem (type, spacing and the
+   87.5rem container), so raising the root size scales the layout together and keeps about 75% of the width in use. */
+@media (width >= 1920px) {
+  html { font-size: 112.5%; }
+}
+@media (width >= 2560px) {
+  html { font-size: 137.5%; }
+}
+@media (width >= 3200px) {
+  html { font-size: 175%; }
+}
+@media (width >= 3840px) {
+  html { font-size: 200%; }
+}
+@media (width >= 5120px) {
+  html { font-size: 275%; }
+}
+@media (width >= 7000px) {
+  html { font-size: 400%; }
+}
