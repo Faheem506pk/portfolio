@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 
-export async function middleware(request) {
+async function handle(request) {
   let response = NextResponse.next({
     request: {
       headers: request.headers,
@@ -82,3 +82,15 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
+
+// Private paths get a noindex header on every response, including the redirects returned above.
+const PRIVATE_PREFIXES = ["/mfiadmin", "/admin", "/login", "/api"];
+
+export async function middleware(request) {
+  const response = await handle(request);
+  const { pathname } = request.nextUrl;
+  if (PRIVATE_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet, noimageindex");
+  }
+  return response;
+}

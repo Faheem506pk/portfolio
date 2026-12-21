@@ -12,9 +12,20 @@ const securityHeaders = [
   },
 ];
 
+// Private areas are never indexed or cached by search engines or AI crawlers. A response header works for every
+// kind of response (pages, redirects, JSON), unlike a meta tag, and it is read without needing the page body.
+const noIndexHeader = [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet, noimageindex" }];
+
 const nextConfig = {
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/mfiadmin/:path*", headers: noIndexHeader },
+      { source: "/mfiadmin", headers: noIndexHeader },
+      { source: "/admin/:path*", headers: noIndexHeader },
+      { source: "/login", headers: noIndexHeader },
+      { source: "/api/:path*", headers: noIndexHeader },
+    ];
   },
   images: {
     remotePatterns: [
