@@ -42,21 +42,20 @@ export function Navbar() {
       className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
     >
       <div className="container flex h-16 items-center justify-between">
-        {/* MFI ligature mark plus the full name. The mark is decorative (the name next to it, or the link label on
-            small screens, says who this is), so the images have empty alt text. */}
+        {/* MFI ligature mark only. The link has an aria-label, so the images have empty alt text. */}
         <Link
           href="/"
           aria-label="Muhammad Faheem Iqbal, home"
-          className="mr-8 flex items-center gap-3"
+          className="mr-8 flex items-center gap-3.5"
           onClick={handleNavClick}
         >
           <img src="/assets/mylogo/mfi-mark-light.svg" alt="" width={58} height={36} className="h-9 w-auto dark:hidden" />
           <img src="/assets/mylogo/mfi-mark-dark.svg" alt="" width={58} height={36} className="hidden h-9 w-auto dark:block" />
-          {/* Stacked, spaced capitals read as a logo lockup and are narrower than the one-line name, so the name can
-              show from large screens up. */}
-          <span className="hidden flex-col leading-[1.15] lg:flex">
-            <span className="font-display text-[0.8125rem] font-bold uppercase tracking-[0.18em] text-foreground">Muhammad</span>
-            <span className="font-display text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-foreground/65">Faheem Iqbal</span>
+          {/* Thin divider and the name on one line. Shown from 1280px up; below that the mark stands alone so the
+              menu never gets crowded. */}
+          <span aria-hidden="true" className="hidden h-6 w-px bg-border xl:block" />
+          <span className="hidden font-display text-base font-semibold tracking-tight text-foreground xl:block">
+            Muhammad Faheem Iqbal
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">

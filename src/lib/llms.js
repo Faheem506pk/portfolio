@@ -14,7 +14,7 @@ const INTRO = [
   "## Key facts",
   "",
   "- Current role: Software Engineer (Full Stack) at MicroMerger (Pvt.) Ltd., promoted from Associate Software Engineer in January 2026.",
-  "- Frontend work at MicroMerger (Pvt.) Ltd. on TabTake, a restaurant management system (online ordering, delivery and collection, QR ordering, reservations, menus, multi-location).",
+  "- Works on multiple web projects for clients and products.",
   "- Education: BS Information Technology, The University of Chakwal (2020 to 2024).",
   "- Experience: frontend developer at JUHUU GmbH (Austria), frontend intern at Alphabase (US), then software engineer at MicroMerger.",
   "- Skills: React, Next.js, TypeScript, Node.js, Supabase, PostgreSQL, Tailwind CSS.",

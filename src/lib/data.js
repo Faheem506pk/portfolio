@@ -13,7 +13,7 @@ export const Mydata = {
     Medium: "https://faheem506pk.medium.com/"
   },
   Summary:
-    "Full Stack Developer with over 2 years of professional experience across teams in 3 countries (Pakistan, Austria and the United States), promoted to Software Engineer within 11 months. I build production web platforms with React.js, Next.js, TypeScript, Node.js and Python. At MicroMerger (Pvt.) Ltd. I currently work on the frontend of TabTake, an all-in-one restaurant management system. I write unit and end-to-end tests, automate testing and deployment with CI/CD, and use AI coding agents and LLM APIs to build AI tools and work faster. Passionate about IoT: my smart home project was featured by 3 national media outlets.",
+    "Full stack software engineer with over 2 years of professional experience across teams in Pakistan, Austria and the United States, promoted to Software Engineer within 11 months. I build production web platforms for multiple clients and products with React, Next.js, TypeScript and Node.js, backed by unit and end-to-end tests and CI/CD. I use AI coding agents and LLM APIs to build faster, and I write about it on Medium. My student smart home project was featured by three national media outlets.",
   Education: {
     Degree: "Bachelor of Science in Information Technology",
     Period: "Oct 2020 – Sep 2024",
