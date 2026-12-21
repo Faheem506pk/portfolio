@@ -271,11 +271,11 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex items-center justify-center lg:justify-end"
           >
-            <div className="relative group" data-hero-card>
+            <div className="relative group w-full max-w-sm sm:max-w-md xl:max-w-lg 2xl:max-w-xl" data-hero-card>
               {/* Red glow behind the card */}
               <div className="absolute -inset-4 rounded-xl bg-primary/10 blur-2xl group-hover:bg-primary/20 transition-all duration-500" />
 
-              <Card className="relative p-0 overflow-hidden border border-border bg-card/80 backdrop-blur-xl w-full max-w-md rotate-3 hover:rotate-0 transition-transform duration-300 shadow-2xl">
+              <Card className="relative p-0 overflow-hidden border border-border bg-card/80 backdrop-blur-xl w-full rotate-3 hover:rotate-0 transition-transform duration-300 shadow-2xl">
                 <CardContent className="p-0">
                   <div className="relative aspect-square overflow-hidden bg-muted">
                     {/* Image with Grayscale Filter */}
@@ -290,7 +290,7 @@ export function Hero() {
                           alt="Muhammad Faheem Iqbal"
                           fill
                           priority
-                          sizes="(min-width: 448px) 448px, 90vw"
+                          sizes="(min-width: 1536px) 704px, (min-width: 1280px) 512px, (min-width: 640px) 448px, 90vw"
                           className="object-cover"
                         />
                       ) : (
@@ -324,7 +324,7 @@ export function Hero() {
                         <CountUp value={projectCount} suffix="+" className="text-foreground" />
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-foreground">Stack:</span>
+                        <span className="text-muted-foreground">Stack:</span>
                         <span className="text-foreground">MERN / Next.js</span>
                       </div>
                     </div>

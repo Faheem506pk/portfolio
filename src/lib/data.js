@@ -24,7 +24,7 @@ export const Mydata = {
       Company: "MicroMerger (Pvt.) Ltd.",
       Position: "Software Engineer (Full Stack)",
       Location: "Islamabad, Pakistan",
-      Description: "Full stack development with React.js, Next.js, Node.js, Python and the Frappe/ERPNext ecosystem, promoted from Associate Software Engineer. Contributed to 5+ confidential client projects using React.js, Next.js, Redux, Frappe/ERPNext and UI libraries such as Chakra UI. Currently working on the frontend of TabTake, an all-in-one restaurant management system covering online ordering, delivery and collection, QR ordering, reservations, menus and multi-location management, using React.js and Next.js to build responsive, reusable components from Figma designs and applying SEO best practices.",
+      Description: "Full stack development with React.js, Next.js, Node.js, Python and the Frappe/ERPNext ecosystem, promoted from Associate Software Engineer. Contributed to 5+ confidential client projects using React.js, Next.js, Redux, Frappe/ERPNext and UI libraries such as Chakra UI. Currently working across the frontend and backend of TabTake, an all-in-one restaurant management system covering online ordering, delivery and collection, QR ordering, reservations, menus and multi-location management, building APIs and responsive, reusable components from Figma designs with React.js and Next.js, and applying SEO best practices.",
       Duration: "Jan 2026 – Present",
     },
     {
@@ -60,8 +60,8 @@ export const Mydata = {
     {
       id: 9,
       Name: "TabTake",
-      Description: "All-in-one restaurant management system covering online ordering, delivery and collection, QR ordering, table reservations, digital menus, kitchen printing and multi-location management. Frontend built with reusable, responsive components from Figma designs. Developed at MicroMerger (Pvt.) Ltd.",
-      Tech: ["React.js", "Next.js"],
+      Description: "All-in-one restaurant management system covering online ordering, delivery and collection, QR ordering, table reservations, digital menus, kitchen printing and multi-location management. Worked across the frontend and backend, including building APIs and responsive components from Figma designs. Developed at MicroMerger (Pvt.) Ltd.",
+      Tech: ["React.js", "Next.js", "Full Stack", "Backend", "APIs"],
       GitHub: "",
       Live: "https://tabtake.com",
       Featured: true,
