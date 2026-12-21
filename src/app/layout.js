@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Toaster } from "@/components/ui/sonner";
 import Script from "next/script";
 import GAListener from "@/components/ga-listener";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 // Sora is geometric with squared terminals — it reads engineered rather than
 // decorative, which suits a page whose subject is built objects. Figtree keeps long
@@ -38,7 +39,6 @@ const jetbrainsMono = localFont({
 import { createClient } from "@supabase/supabase-js";
 
 const SITE_URL = "https://faheem506pk.vercel.app";
-const PROFILE_IMAGE = `${SITE_URL}/assets/images/faheem506pk-2026.jpg`;
 
 // Server-side client, created lazily. createClient throws when the URL is missing, and that used to crash the
 // whole build on Vercel preview deployments that have no Supabase environment variables. Without them the
@@ -61,6 +61,14 @@ async function getProfile() {
   }
 }
 
+// Colors the browser UI on phones (address bar) to match the page. Matches the manifest and the app icon.
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f8f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1115" },
+  ],
+};
+
 export async function generateMetadata() {
   const profile = await getProfile();
 
@@ -69,13 +77,13 @@ export async function generateMetadata() {
   const title = "Muhammad Faheem Iqbal | Software Engineer & Web Developer";
 
   const description =
-    "Muhammad Faheem Iqbal is a full stack software engineer and web developer building React, Next.js and Node.js apps. Available for remote freelance and full-time work with clients in the US, UK, Australia and worldwide.";
+    "Muhammad Faheem Iqbal is a full stack software engineer and web developer (React, Next.js, Node.js), open to remote freelance and full-time work worldwide.";
 
   return {
     metadataBase: new URL(SITE_URL),
     title: {
       default: title,
-      template: "%s | Faheem506pk",
+      template: "%s | Muhammad Faheem Iqbal",
     },
     description: description,
     keywords: [
@@ -123,33 +131,26 @@ export async function generateMetadata() {
       type: "website",
       locale: "en_US",
       url: SITE_URL,
-      siteName: "Faheem506pk — Developer Portfolio",
+      siteName: "Muhammad Faheem Iqbal | Portfolio",
       title: title,
       description: description,
-      images: [
-        {
-          url: profile?.image_url || PROFILE_IMAGE,
-          width: 800,
-          height: 800,
-          alt: title,
-        },
-      ],
+      images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | faheem506pk`,
+      title: title,
       description: description,
-      images: [profile?.image_url || PROFILE_IMAGE],
+      images: [DEFAULT_OG_IMAGE.url],
       creator: "@faheem506pk",
     },
     icons: {
       icon: [
-        { url: "/favicon.ico", sizes: "any" },
-        { url: "/assets/mylogo/MFI-Black.png", media: "(prefers-color-scheme: light)", sizes: "any", type: "image/png" },
-        { url: "/assets/mylogo/MFI-White.png", media: "(prefers-color-scheme: dark)", sizes: "any", type: "image/png" },
+        { url: "/assets/mylogo/mfi-icon.svg", type: "image/svg+xml" },
+        { url: "/icons/icon-32x32.png", sizes: "32x32", type: "image/png" },
+        { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
       ],
       apple: [
-        { url: "/assets/mylogo/MFI-Black.png", sizes: "180x180", type: "image/png" }
+        { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }
       ],
     },
     manifest: "/manifest.json",

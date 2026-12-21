@@ -16,6 +16,7 @@ import {
   SITE_URL,
 } from "@/lib/posts"
 import { Mydata } from "@/lib/data"
+import { DEFAULT_OG_IMAGE } from "@/lib/seo"
 
 export const revalidate = 300
 
@@ -52,13 +53,15 @@ export async function generateMetadata({ params }) {
       modifiedTime: post.updated_at || undefined,
       authors: [Mydata.Name],
       tags: post.tags || [],
-      images: image ? [{ url: image, alt: post.title }] : undefined,
+      siteName: "Muhammad Faheem Iqbal | Portfolio",
+      images: image ? [{ url: image, alt: post.title }] : [DEFAULT_OG_IMAGE],
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: image ? [image] : undefined,
+      creator: "@faheem506pk",
+      images: [image || DEFAULT_OG_IMAGE.url],
     },
   }
 }
@@ -72,28 +75,30 @@ export default async function BlogPostPage({ params }) {
   const minutes = readingMinutes(post.content)
   const image = post.og_image_url || post.cover_image_url
 
+  // Google needs absolute image URLs. Imported posts store their cover as a site path like /assets/blog/...
+  const absolute = (value) => (value && value.startsWith("/") ? `${SITE_URL}${value}` : value)
+  const words = (post.content || "").split(/\s+/).filter(Boolean).length
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.meta_title || post.title,
+    headline: (post.meta_title || post.title).slice(0, 110),
     description: post.meta_description || post.excerpt || undefined,
-    image: image ? [image] : undefined,
+    image: image ? [absolute(image)] : [`${SITE_URL}${DEFAULT_OG_IMAGE.url}`],
     datePublished: post.published_at || undefined,
     dateModified: post.updated_at || post.published_at || undefined,
-    author: {
-      "@type": "Person",
-      name: Mydata.Name,
-      url: SITE_URL,
-    },
-    publisher: {
-      "@type": "Person",
-      name: Mydata.Name,
-      url: SITE_URL,
-    },
+    inLanguage: "en",
+    wordCount: words,
+    url: postUrl(post.slug),
+    // Same person entity as the rest of the site, so Google ties every article to one author.
+    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: Mydata.Name, url: `${SITE_URL}/about` },
+    publisher: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: Mydata.Name, url: SITE_URL },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": post.canonical_url || postUrl(post.slug),
     },
+    isPartOf: { "@type": "Blog", "@id": `${SITE_URL}/blog`, name: "Muhammad Faheem Iqbal's blog", url: `${SITE_URL}/blog` },
+    sameAs: post.medium_url ? [post.medium_url] : undefined,
     keywords: post.tags?.join(", ") || undefined,
   }
 

@@ -1,24 +1,20 @@
 import Link from "next/link"
 
 import { PageWrapper } from "@/components/page-wrapper"
+import { pageMetadata } from "@/lib/seo"
 
 const SITE_URL = "https://faheem506pk.vercel.app"
 const PAGE_URL = `${SITE_URL}/about`
 
 const DESCRIPTION =
-  "Muhammad Faheem Iqbal (faheem506pk) is a Pakistani full stack software engineer based in Islamabad. He builds production web platforms with React, Next.js and TypeScript."
+  "Muhammad Faheem Iqbal (faheem506pk) is a full stack software engineer from Chakwal, based in Islamabad. He builds web platforms with React and Next.js."
 
-export const metadata = {
-  title: "About Muhammad Faheem Iqbal",
+export const metadata = pageMetadata({
+  title: "About",
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    type: "profile",
-    url: PAGE_URL,
-    title: "About Muhammad Faheem Iqbal",
-    description: DESCRIPTION,
-  },
-}
+  path: "/about",
+  type: "profile",
+})
 
 // Every value below is shown on the page as well. Google ignores structured data that the page does not display.
 const FACTS = [

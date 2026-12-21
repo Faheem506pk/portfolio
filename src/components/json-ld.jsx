@@ -23,8 +23,6 @@ export function JsonLd({ profile }) {
     description: profile?.summary || "Software Engineer & Frontend Developer from Islamabad, Pakistan. Expert in React.js, Next.js, TypeScript, and modern web technologies.",
     url: "https://faheem506pk.vercel.app",
     image: profile?.image_url || "https://faheem506pk.vercel.app/assets/images/faheem506pk-2026.jpg",
-    email: profile?.email || "faheemiqbalm@gmail.com",
-    telephone: "+92-332-5194976",
     nationality: {
       "@type": "Country",
       name: "Pakistan"
@@ -63,6 +61,10 @@ export function JsonLd({ profile }) {
     sameAs: [
       profile?.social_linkedin || "https://www.linkedin.com/in/faheem506pk/",
       profile?.social_github || "https://github.com/faheem506pk",
+      profile?.social_medium || "https://faheem506pk.medium.com",
+      "https://x.com/faheem506pk",
+      "https://www.instagram.com/faheem506pk/",
+      "https://www.youtube.com/channel/UCvwNpyOhC0cmMrLmlXKReLQ",
       profile?.social_portfolio || "https://faheem506pk.vercel.app"
     ]
   }
@@ -72,7 +74,8 @@ export function JsonLd({ profile }) {
     "@type": "WebSite",
     "@id": "https://faheem506pk.vercel.app/#website",
     url: "https://faheem506pk.vercel.app",
-    name: `${profile?.name || "Faheem506pk"} — Developer Portfolio`,
+    name: "Muhammad Faheem Iqbal",
+    alternateName: ["Muhammad Faheem Iqbal | Portfolio", "faheem506pk", "Faheem Iqbal Portfolio"],
     description: profile?.summary || "Portfolio of Muhammad Faheem Iqbal, Software Engineer & Frontend Developer from Pakistan",
     publisher: { "@id": "https://faheem506pk.vercel.app/#person" },
     inLanguage: "en-US"
@@ -91,10 +94,10 @@ export function JsonLd({ profile }) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://faheem506pk.vercel.app" },
-        { "@type": "ListItem", position: 2, name: "Skills", item: "https://faheem506pk.vercel.app/#skills" },
-        { "@type": "ListItem", position: 3, name: "Experience", item: "https://faheem506pk.vercel.app/#experience" },
-        { "@type": "ListItem", position: 4, name: "Projects", item: "https://faheem506pk.vercel.app/#portfolio" },
-        { "@type": "ListItem", position: 5, name: "Contact", item: "https://faheem506pk.vercel.app/#contact" }
+        { "@type": "ListItem", position: 2, name: "Skills", item: "https://faheem506pk.vercel.app/skills" },
+        { "@type": "ListItem", position: 3, name: "Experience", item: "https://faheem506pk.vercel.app/experience" },
+        { "@type": "ListItem", position: 4, name: "Projects", item: "https://faheem506pk.vercel.app/projects" },
+        { "@type": "ListItem", position: 5, name: "Contact", item: "https://faheem506pk.vercel.app/contact" }
       ]
     }
   }

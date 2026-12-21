@@ -5,25 +5,17 @@ import { ArrowUpRight, Clock, Rss } from "lucide-react"
 import { PageWrapper } from "@/components/page-wrapper"
 import { Badge } from "@/components/ui/badge"
 import { getPublishedPosts, formatPostDate, SITE_URL } from "@/lib/posts"
+import { pageMetadata } from "@/lib/seo"
 
 export const revalidate = 300
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Blog",
   description:
-    "Articles on React, Next.js, full stack engineering and IoT by Muhammad Faheem Iqbal.",
-  alternates: {
-    canonical: `${SITE_URL}/blog`,
-    types: { "application/rss+xml": `${SITE_URL}/blog/rss.xml` },
-  },
-  openGraph: {
-    type: "website",
-    url: `${SITE_URL}/blog`,
-    title: "Blog | Muhammad Faheem Iqbal",
-    description:
-      "Articles on React, Next.js, full stack engineering and IoT by Muhammad Faheem Iqbal.",
-  },
-}
+    "Articles by Muhammad Faheem Iqbal on React, Next.js, AI-assisted coding, developer careers and full stack engineering.",
+  path: "/blog",
+  alternates: { types: { "application/rss+xml": `${SITE_URL}/blog/rss.xml` } },
+})
 
 export default async function BlogIndexPage() {
   const posts = await getPublishedPosts()

@@ -1,13 +1,13 @@
 import { Achievements } from "@/components/achievements";
 import { PageWrapper } from "@/components/page-wrapper";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Achievements & Certifications | Muhammad Faheem Iqbal",
-  description: "Honors, awards, and certifications earned by Muhammad Faheem Iqbal in the field of Software Engineering and Web Development.",
-  alternates: {
-    canonical: "https://faheem506pk.vercel.app/achievements",
-  },
-};
+export const metadata = pageMetadata({
+  title: "Achievements & Media",
+  description:
+    "Awards and media coverage for Muhammad Faheem Iqbal, including smart home projects featured by UrduPoint, ARY News and PNN News.",
+  path: "/achievements",
+});
 
 export default function AchievementsPage() {
   return (

@@ -1,14 +1,13 @@
 import { Projects } from "@/components/projects";
 import { PageWrapper } from "@/components/page-wrapper";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Projects & Portfolio | Muhammad Faheem Iqbal",
+export const metadata = pageMetadata({
+  title: "Projects & Portfolio",
   description:
-    "Check out the portfolio of Muhammad Faheem Iqbal. A showcase of web applications, frontend projects, and software solutions built with React, Next.js, and more.",
-  alternates: {
-    canonical: "https://faheem506pk.vercel.app/projects",
-  },
-};
+    "Projects by Muhammad Faheem Iqbal: web apps built with React, Next.js, TypeScript and Node.js, including the TabTake restaurant management system.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

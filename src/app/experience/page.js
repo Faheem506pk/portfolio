@@ -1,14 +1,13 @@
 import { Experience } from "@/components/experience";
 import { PageWrapper } from "@/components/page-wrapper";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Professional Experience | Muhammad Faheem Iqbal",
+export const metadata = pageMetadata({
+  title: "Professional Experience",
   description:
-    "View the professional career journey of Muhammad Faheem Iqbal. Experience in building scalable web applications, frontend development, and software engineering roles.",
-  alternates: {
-    canonical: "https://faheem506pk.vercel.app/experience",
-  },
-};
+    "Career of Muhammad Faheem Iqbal, from frontend intern to full stack Software Engineer, with teams in Pakistan, Austria and the United States.",
+  path: "/experience",
+});
 
 export default function ExperiencePage() {
   return (

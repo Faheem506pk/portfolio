@@ -1,14 +1,13 @@
 import { Contact } from "@/components/contact";
 import { PageWrapper } from "@/components/page-wrapper";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Contact | Muhammad Faheem Iqbal",
+export const metadata = pageMetadata({
+  title: "Contact",
   description:
-    "Get in touch with Muhammad Faheem Iqbal for web development projects, freelance opportunities, or collaboration. Available for hire in Islamabad, Pakistan.",
-  alternates: {
-    canonical: "https://faheem506pk.vercel.app/contact",
-  },
-};
+    "Hire Muhammad Faheem Iqbal for remote full-time roles or freelance React and Next.js development. Clients in the US, UK, Australia and worldwide.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

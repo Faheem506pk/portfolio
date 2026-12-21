@@ -1,15 +1,14 @@
 import { Skills } from "@/components/skills";
 import { createClient } from "@supabase/supabase-js";
 import { PageWrapper } from "@/components/page-wrapper";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Skills & Expertise | Muhammad Faheem Iqbal",
+export const metadata = pageMetadata({
+  title: "Skills & Expertise",
   description:
-    "Explore the technical skills and expertise of Muhammad Faheem Iqbal. Proficient in React.js, Next.js, Node.js, TypeScript, and modern web development technologies.",
-  alternates: {
-    canonical: "https://faheem506pk.vercel.app/skills",
-  },
-};
+    "Skills of Muhammad Faheem Iqbal: React, Next.js, TypeScript, Node.js, Supabase and Tailwind CSS for production web platforms, built for clients worldwide.",
+  path: "/skills",
+});
 
 export default function SkillsPage() {
   return (
