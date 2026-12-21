@@ -64,13 +64,12 @@ async function getProfile() {
 export async function generateMetadata() {
   const profile = await getProfile();
 
-  const title = profile?.name
-    ? `${profile.name} — ${profile.role || "Software Engineer"}`
-    : "Muhammad Faheem Iqbal — Software Engineer & Frontend Developer | Pakistan";
+  // Fixed on purpose: the title and description are what Google and Bing show, so they carry the name plus the
+  // words people search for (software engineer, web developer, freelance) instead of whatever the profile row says.
+  const title = "Muhammad Faheem Iqbal | Software Engineer & Web Developer";
 
   const description =
-    profile?.summary ||
-    "Muhammad Faheem Iqbal (Faheem Awan / faheem506pk) — Software Engineer & Frontend Developer from Islamabad, Pakistan. Expert in React.js, Next.js, TypeScript. Available for freelance & full-time.";
+    "Muhammad Faheem Iqbal is a full stack software engineer and web developer from Islamabad, Pakistan, building React, Next.js and Node.js apps. Open to full-time roles and freelance projects.";
 
   return {
     metadataBase: new URL(SITE_URL),

@@ -4,8 +4,12 @@ import * as React from "react"
 import { motion } from "framer-motion"
 import { ArrowRight, Download, Github, Linkedin, Mail, MapPin, Terminal, Loader2 } from "lucide-react"
 import { SiMedium } from "react-icons/si"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { supabase } from "@/lib/supabase"
+import { CountUp } from "@/components/count-up"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -128,6 +132,24 @@ export function Hero() {
     fetchData();
   }, []);
 
+  // GSAP: the profile card drifts slightly slower than the page while scrolling. Only the inner wrapper moves,
+  // so it never fights the card's own tilt or the entrance animation. Skipped for reduced motion.
+  const heroRef = useRef(null)
+  useEffect(() => {
+    const root = heroRef.current
+    if (!root) return
+    gsap.registerPlugin(ScrollTrigger)
+    const mm = gsap.matchMedia()
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.to(root.querySelector("[data-hero-card]"), {
+        y: -48,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
+      })
+    })
+    return () => mm.revert()
+  }, [])
+
   if (loading && !profile.Name) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -153,7 +175,7 @@ export function Hero() {
   }
 
   return (
-    <section id="home" className="relative min-h-[calc(100vh-4rem)] w-full py-12 md:py-24 lg:py-32 flex items-center justify-center">
+    <section id="home" ref={heroRef} className="relative min-h-[calc(100vh-4rem)] w-full py-12 md:py-24 lg:py-32 flex items-center justify-center">
       {/* Interactive WebGL ether — the hero's one authored moment. */}
       <LiquidEther className="absolute inset-0 z-0 h-full w-full" />
 
@@ -206,6 +228,25 @@ export function Hero() {
               </Button>
             </motion.div>
 
+            {/* What a recruiter or client needs in one glance, in plain text that search engines read too. */}
+            <motion.div variants={item} className="max-w-[600px] space-y-1 border-l-2 border-primary/60 pl-4 text-sm text-muted-foreground">
+              <p>
+                <span className="font-medium text-foreground">Software Engineer and Web Developer</span> at MicroMerger (Pvt.) Ltd.,
+                Islamabad, Pakistan.
+              </p>
+              <p>
+                Open to full-time roles and freelance web development (React, Next.js, Node.js).{" "}
+                <Link href="/contact" className="font-medium text-primary underline underline-offset-4">
+                  Get in touch
+                </Link>{" "}
+                or{" "}
+                <Link href="/about" className="font-medium text-primary underline underline-offset-4">
+                  read more about me
+                </Link>
+                .
+              </p>
+            </motion.div>
+
             <motion.div variants={item} className="flex gap-4 text-muted-foreground">
               <a href={profile.Socials?.GitHub || "#"} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-primary transition-colors">
                 <Github className="h-6 w-6" />
@@ -229,7 +270,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex items-center justify-center lg:justify-end"
           >
-            <div className="relative group">
+            <div className="relative group" data-hero-card>
               {/* Red glow behind the card */}
               <div className="absolute -inset-4 rounded-xl bg-primary/10 blur-2xl group-hover:bg-primary/20 transition-all duration-500" />
 
@@ -268,11 +309,11 @@ export function Hero() {
                     <div className="space-y-2 font-mono text-sm border-t border-border pt-4">
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Experience:</span>
-                        <span className="text-foreground">{experienceYears ? `${experienceYears}+ Years` : "—"}</span>
+                        <span className="text-foreground">{experienceYears ? <CountUp value={experienceYears} suffix="+ Years" /> : "—"}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Projects:</span>
-                        <span className="text-foreground">{projectCount}+</span>
+                        <CountUp value={projectCount} suffix="+" className="text-foreground" />
                       </div>
                       <div className="flex justify-between">
                         <span className="text-foreground">Stack:</span>

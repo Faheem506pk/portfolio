@@ -23,7 +23,8 @@ export const metadata = {
 // Every value below is shown on the page as well. Google ignores structured data that the page does not display.
 const FACTS = [
   { label: "Full name", value: "Muhammad Faheem Iqbal" },
-  { label: "Also known as", value: "faheem506pk, Faheem Iqbal" },
+  { label: "Also known as", value: "Faheem Iqbal, Muhammad Faheem, Faheem Awan, Muhammad Fahim Iqbal, Fahim, faheem506pk" },
+  { label: "From", value: "Chakwal, Punjab, Pakistan" },
   { label: "Profession", value: "Software Engineer (Full Stack)" },
   { label: "Employer", value: "MicroMerger (Pvt.) Ltd." },
   { label: "Based in", value: "Islamabad, Pakistan" },
@@ -60,7 +61,7 @@ const jsonLd = {
     // Same id as the site-wide Person in components/json-ld.jsx, so both describe one entity.
     "@id": `${SITE_URL}/#person`,
     name: "Muhammad Faheem Iqbal",
-    alternateName: ["faheem506pk", "Faheem Iqbal"],
+    alternateName: ["Faheem Iqbal", "Muhammad Faheem", "Faheem Awan", "Muhammad Fahim Iqbal", "Fahim", "faheem506pk"],
     url: SITE_URL,
     mainEntityOfPage: PAGE_URL,
     description: DESCRIPTION,
@@ -88,7 +89,8 @@ export default function AboutPage() {
       <div className="prose dark:prose-invert max-w-3xl space-y-4">
         <p className="text-xl text-muted-foreground">
           Muhammad Faheem Iqbal, who goes online as faheem506pk, is a Pakistani full stack software
-          engineer based in Islamabad. He works at MicroMerger (Pvt.) Ltd., where he builds
+          engineer from Chakwal, Punjab, now based in Islamabad. His name is also spelled Muhammad
+          Fahim Iqbal, and he is sometimes called Faheem Awan. He works at MicroMerger (Pvt.) Ltd., where he builds
           TabTake, a restaurant management system covering online ordering, delivery and
           collection, QR ordering, reservations, menus and multi-location support.
         </p>

@@ -102,7 +102,7 @@ export function Navbar() {
               href={item.href}
               onClick={(e) => handleNavClick(e, item.href)}
               className={cn(
-                "transition-colors hover:text-foreground/80 text-foreground/60 relative group",
+                "transition-colors hover:text-foreground/80 text-foreground/60 relative group inline-flex items-center py-2",
                 (pathname === "/"
                   ? activeSection === item.href
                   : pathname === item.href)
@@ -112,7 +112,7 @@ export function Navbar() {
             >
               {item.name}
               <span className={cn(
-                "absolute -bottom-1 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left",
+                "absolute bottom-0.5 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left",
                 (pathname === "/"
                   ? activeSection === item.href
                   : pathname === item.href)
