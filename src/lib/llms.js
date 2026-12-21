@@ -15,6 +15,7 @@ const INTRO = [
   "",
   "- Current role: Software Engineer (Full Stack) at MicroMerger (Pvt.) Ltd., promoted from Associate Software Engineer in January 2026.",
   "- Works on multiple web projects for clients and products.",
+  "- Personal project: Filmtwine (https://filmtwine.vercel.app), a movie suggestion site built with Next.js, TypeScript and TMDB. Source: https://github.com/Faheem506pk/filmtwine",
   "- Education: BS Information Technology, The University of Chakwal (2020 to 2024).",
   "- Experience: frontend developer at JUHUU GmbH (Austria), frontend intern at Alphabase (US), then software engineer at MicroMerger.",
   "- Skills: React, Next.js, TypeScript, Node.js, Supabase, PostgreSQL, Tailwind CSS.",

@@ -26,6 +26,7 @@ const FACTS = [
   { label: "Based in", value: "Islamabad, Pakistan" },
   { label: "Education", value: "BS Information Technology, The University of Chakwal (2020 to 2024)" },
   { label: "Main tools", value: "React, Next.js, TypeScript, Node.js, Supabase, Tailwind CSS" },
+  { label: "Personal project", value: "Filmtwine, a movie suggestion site (filmtwine.vercel.app)" },
 ]
 
 const SAME_AS = [

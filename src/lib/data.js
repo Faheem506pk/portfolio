@@ -13,7 +13,7 @@ export const Mydata = {
     Medium: "https://faheem506pk.medium.com/"
   },
   Summary:
-    "Full stack software engineer with over 2 years of professional experience across teams in Pakistan, Austria and the United States, promoted to Software Engineer within 11 months. I build production web platforms for multiple clients and products with React, Next.js, TypeScript and Node.js, backed by unit and end-to-end tests and CI/CD. I use AI coding agents and LLM APIs to build faster, and I write about it on Medium. My student smart home project was featured by three national media outlets.",
+    "Full stack software engineer with over 2 years of professional experience across teams in Pakistan, Austria and the United States, promoted to Software Engineer within 11 months. I build production web platforms for multiple clients and products with React, Next.js, TypeScript and Node.js, backed by unit and end-to-end tests and CI/CD. I use AI coding agents and LLM APIs to build faster, and I write about it on Medium. My student smart home project was featured by three national media outlets. Outside work I build my own products, such as Filmtwine, a movie suggestion site with server-rendered SEO.",
   Education: {
     Degree: "Bachelor of Science in Information Technology",
     Period: "Oct 2020 – Sep 2024",
@@ -134,7 +134,7 @@ export const Mydata = {
       Tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TMDB API"],
       GitHub: "https://github.com/Faheem506pk/filmtwine",
       Live: "https://filmtwine.vercel.app",
-      Featured: false,
+      Featured: true,
       Year: "2026"
     },
     {
@@ -160,12 +160,13 @@ export const Mydata = {
   ],
   Skills: {
     Languages: ["TypeScript", "JavaScript", "HTML5", "CSS3", "Python", "PHP"],
-    Frameworks: ["React.js", "Next.js", "Node.js", "Express.js", "WordPress", "Frappe", "ERPNext"],
+    Frameworks: ["React.js", "Next.js", "Node.js", "Express.js", "Zustand", "WordPress", "Frappe", "ERPNext"],
     "UI Libraries": ["Tailwind CSS", "Ant Design", "Shadcn/UI", "Material UI", "Chakra UI", "Radix UI", "Framer Motion", "Bootstrap"],
     Tools: ["Git", "GitHub", "GitLab", "Vercel", "Figma", "Postman", "Jira", "Linux (Ubuntu)", "CLI"],
     "Database & Storage": ["MySQL", "PostgreSQL", "Supabase", "Neon", "MongoDB", "Redis", "Firebase", "IndexedDB", "Clerk", "NextAuth"],
     "IoT & Hardware": ["Arduino", "ESP32", "C++", "Blynk IoT", "Amazon Alexa", "Sensors", "PCB & Circuit Design"],
     "Testing & CI/CD": ["Jest", "Playwright", "GitHub Actions"],
+    "SEO & Search": ["Technical SEO", "JSON-LD structured data", "Dynamic sitemaps", "llms.txt", "Open Graph cards"],
     "AI Tools": ["Claude Code", "Codex", "Google Antigravity", "Google Jules", "Google Stitch", "Claude Design", "Google Flow", "OpenRouter API"]
   }
 };
