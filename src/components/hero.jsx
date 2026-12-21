@@ -235,7 +235,8 @@ export function Hero() {
                 Islamabad, Pakistan.
               </p>
               <p>
-                Open to full-time roles and freelance web development (React, Next.js, Node.js).{" "}
+                Open to remote full-time roles and freelance web development (React, Next.js, Node.js) for clients in the
+                US, UK, Australia and worldwide.{" "}
                 <Link href="/contact" className="font-medium text-primary underline underline-offset-4">
                   Get in touch
                 </Link>{" "}
