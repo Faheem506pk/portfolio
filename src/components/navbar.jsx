@@ -18,7 +18,7 @@ import {
 import { ModeToggle } from "@/components/mode-toggle"
 
 const navItems = [
-  { name: "About", href: "/" },
+  { name: "About", href: "/about" },
   { name: "Skills", href: "/skills" },
   { name: "Experience", href: "/experience" },
   { name: "Projects", href: "/projects" },
@@ -30,59 +30,10 @@ const navItems = [
 export function Navbar() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = React.useState(false)
-  const [activeSection, setActiveSection] = React.useState("/")
 
-  const handleNavClick = (e, href) => {
-    setIsOpen(false);
-
-    // Logic: If on home page and link is for a section, scroll to it.
-    // If link is Home ('/'), scroll to top.
-    if (pathname === "/") {
-      e.preventDefault();
-      let targetId = "";
-
-      if (href === "/") targetId = "home";
-      else if (href === "/skills") targetId = "skills";
-      else if (href === "/experience") targetId = "experience";
-      else if (href === "/projects") targetId = "projects";
-      else if (href === "/achievements") targetId = "achievements";
-      else if (href === "/contact") targetId = "contact";
-
-      const element = document.getElementById(targetId);
-      if (element) {
-        // Update URL hash without reload
-        window.history.pushState({}, "", href === "/" ? "/" : `#${targetId}`);
-        // Scroll
-        const yOffset = -64; // Navbar height
-        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    }
-    // Else: Let standard navigation happen to the separate page
-  }
-
-  React.useEffect(() => {
-    // Only run scroll spy on Home page
-    if (pathname !== "/") return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id
-            if (id === "home") setActiveSection("/")
-            else setActiveSection(`/${id}`)
-          }
-        })
-      },
-      { rootMargin: "-30% 0px -70% 0px" } // Adjusted logic for better trigger
-    )
-
-    const sections = document.querySelectorAll("section[id]")
-    sections.forEach((section) => observer.observe(section))
-
-    return () => sections.forEach((section) => observer.unobserve(section))
-  }, [pathname])
+  // Every item goes to its own page. Real URLs (/experience, not /#experience) can rank on their own in search,
+  // can be shared and bookmarked, and work with the back button.
+  const handleNavClick = () => setIsOpen(false)
 
   return (
     <motion.header
@@ -91,7 +42,7 @@ export function Navbar() {
       className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
     >
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="mr-8 flex items-center space-x-2" onClick={(e) => handleNavClick(e, "/")}>
+        <Link href="/" className="mr-8 flex items-center space-x-2" onClick={handleNavClick}>
           <img src="/assets/mylogo/MFI-Black.png" alt="Logo" className="h-8 w-auto dark:hidden" />
           <img src="/assets/mylogo/MFI-White.png" alt="Logo" className="h-8 w-auto hidden dark:block" />
         </Link>
@@ -100,12 +51,10 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              onClick={(e) => handleNavClick(e, item.href)}
+              onClick={handleNavClick}
               className={cn(
                 "transition-colors hover:text-foreground/80 text-foreground/60 relative group inline-flex items-center py-2",
-                (pathname === "/"
-                  ? activeSection === item.href
-                  : pathname === item.href)
+                pathname === item.href
                   ? "text-foreground font-semibold"
                   : ""
               )}
@@ -113,9 +62,7 @@ export function Navbar() {
               {item.name}
               <span className={cn(
                 "absolute bottom-0.5 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left",
-                (pathname === "/"
-                  ? activeSection === item.href
-                  : pathname === item.href)
+                pathname === item.href
                   ? "scale-x-100 bg-primary"
                   : ""
               )} />
