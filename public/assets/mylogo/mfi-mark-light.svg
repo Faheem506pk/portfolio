@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 80" fill="none" role="img" aria-label="MFI monogram">
+  <title>MFI monogram</title>
+  <g stroke="#111827" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.5 68V14l27 30 27-30v54"/>
+    <path d="M66.5 14h28"/>
+    <path d="M66.5 41h22"/>
+    <path d="M112.5 32v36"/>
+  </g>
+  <circle cx="112.5" cy="14" r="6" fill="#ef4444"/>
+</svg>

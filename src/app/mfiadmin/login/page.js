@@ -78,14 +78,14 @@ function LoginForm() {
             <div className="flex justify-center">
               <div className="relative h-14 w-14">
                 <Image
-                  src="/assets/mylogo/MFI-Black.png"
+                  src="/assets/mylogo/mfi-mark-light.svg"
                   alt="MFI"
                   fill
                   sizes="56px"
                   className="object-contain dark:hidden"
                 />
                 <Image
-                  src="/assets/mylogo/MFI-White.png"
+                  src="/assets/mylogo/mfi-mark-dark.svg"
                   alt="MFI"
                   fill
                   sizes="56px"

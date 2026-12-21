@@ -42,9 +42,19 @@ export function Navbar() {
       className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
     >
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="mr-8 flex items-center space-x-2" onClick={handleNavClick}>
-          <img src="/assets/mylogo/MFI-Black.png" alt="Logo" className="h-8 w-auto dark:hidden" />
-          <img src="/assets/mylogo/MFI-White.png" alt="Logo" className="h-8 w-auto hidden dark:block" />
+        {/* MFI ligature mark plus the full name. The mark is decorative (the name next to it, or the link label on
+            small screens, says who this is), so the images have empty alt text. */}
+        <Link
+          href="/"
+          aria-label="Muhammad Faheem Iqbal, home"
+          className="mr-8 flex items-center gap-3"
+          onClick={handleNavClick}
+        >
+          <img src="/assets/mylogo/mfi-mark-light.svg" alt="" width={45} height={28} className="h-7 w-auto dark:hidden" />
+          <img src="/assets/mylogo/mfi-mark-dark.svg" alt="" width={45} height={28} className="hidden h-7 w-auto dark:block" />
+          <span className="hidden font-display text-base font-bold tracking-tight text-foreground xl:inline">
+            Muhammad Faheem Iqbal
+          </span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           {navItems.map((item) => (
