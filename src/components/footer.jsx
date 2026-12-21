@@ -5,7 +5,7 @@ import { SiMedium } from "react-icons/si"
 import { Mydata } from "@/lib/data"
 
 const sections = [
-  { label: "About", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Skills", href: "/skills" },
   { label: "Experience", href: "/experience" },
   { label: "Projects", href: "/projects" },

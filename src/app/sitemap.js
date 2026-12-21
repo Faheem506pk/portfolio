@@ -4,6 +4,7 @@ export const revalidate = 3600
 
 const staticRoutes = [
   { path: "", changeFrequency: "weekly", priority: 1 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.9 },
   { path: "/blog", changeFrequency: "daily", priority: 0.9 },
   { path: "/skills", changeFrequency: "monthly", priority: 0.8 },
   { path: "/experience", changeFrequency: "monthly", priority: 0.8 },
