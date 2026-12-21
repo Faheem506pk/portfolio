@@ -102,8 +102,8 @@ export const Mydata = {
       Name: "KaTable App",
       Description: "Custom editable data table with localStorage persistence.",
       Tech: ["React", "TypeScript", "MUI", "React Table"],
-      GitHub: "https://github.com/faheem506pk/KaTable-App",
-      Live: "https://katable-app.vercel.app",
+      GitHub: "https://github.com/Faheem506pk/my-katable-app",
+      Live: "https://iotion.vercel.app/",
       Featured: false,
       Year: "2025"
     },
