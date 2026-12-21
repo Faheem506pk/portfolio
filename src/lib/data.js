@@ -129,13 +129,13 @@ export const Mydata = {
     },
     {
       id: 6,
-      Name: "Cinematic Vistas",
-      Description: "A modern movie browsing platform with responsive design, search functionality, and dynamic content integration.",
-      Tech: ["React", "TypeScript", "Tailwind CSS", "TMDB API"],
+      Name: "Filmtwine",
+      Description: "Movie discovery site that suggests films from a plain sentence like \"cozy movie for a rainy night\" or \"best 90s action comedy\". Filters by genre, year, rating and language, with trailers, cast, a saved watchlist and server-rendered SEO pages.",
+      Tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TMDB API"],
       GitHub: "https://github.com/Faheem506pk/cinematic_vistas",
-      Live: "https://cinematic-vistas.vercel.app",
+      Live: "https://filmtwine.vercel.app",
       Featured: false,
-      Year: "2024"
+      Year: "2026"
     },
     {
       id: 7,
