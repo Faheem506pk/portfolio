@@ -15,11 +15,6 @@ export function JsonLd({ profile }) {
       name,
       occupationLocation: { "@type": "Country", name: "Pakistan" },
     })),
-    makesOffer: ["Freelance web development", "Freelance React and Next.js development"].map((name) => ({
-      "@type": "Offer",
-      areaServed: ["United States", "United Kingdom", "Australia", "Worldwide"].map((name) => ({ "@type": "Place", name })),
-      itemOffered: { "@type": "Service", name, provider: { "@id": "https://faheem506pk.vercel.app/#person" } },
-    })),
     description: profile?.summary || "Software Engineer & Frontend Developer from Islamabad, Pakistan. Expert in React.js, Next.js, TypeScript, and modern web technologies.",
     url: "https://faheem506pk.vercel.app",
     image: profile?.image_url || "https://faheem506pk.vercel.app/assets/images/faheem506pk-2026.jpg",

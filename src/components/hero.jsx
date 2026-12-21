@@ -229,15 +229,14 @@ export function Hero() {
               </Button>
             </motion.div>
 
-            {/* What a recruiter or client needs in one glance, in plain text that search engines read too. */}
+            {/* Role, employer and location in one glance, in plain text that search engines read too. */}
             <motion.div variants={item} className="max-w-[600px] space-y-1 border-l-2 border-primary/60 pl-4 text-sm text-muted-foreground">
               <p>
                 <span className="font-medium text-foreground">Software Engineer and Web Developer</span> at MicroMerger (Pvt.) Ltd.,
                 Islamabad, Pakistan.
               </p>
               <p>
-                Open to remote full-time roles and freelance web development (React, Next.js, Node.js) for clients in the
-                US, UK, Australia and worldwide.{" "}
+                Building production web platforms with React, Next.js, TypeScript and Node.js.{" "}
                 <Link href="/contact" className="font-medium text-primary underline underline-offset-4">
                   Get in touch
                 </Link>{" "}
@@ -312,13 +311,6 @@ export function Hero() {
                       <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                         <MapPin className="h-4 w-4 text-primary" />
                         <span className="whitespace-nowrap">Islamabad, PK</span>
-                      </div>
-                      <div className="flex items-center space-x-1">
-                        <span className="relative flex h-3 w-3">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
-                        </span>
-                        <span className="text-xs font-medium text-primary ml-1 whitespace-nowrap">Available to Work</span>
                       </div>
                     </div>
 

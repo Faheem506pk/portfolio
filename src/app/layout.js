@@ -73,11 +73,11 @@ export async function generateMetadata() {
   const profile = await getProfile();
 
   // Fixed on purpose: the title and description are what Google and Bing show, so they carry the name plus the
-  // words people search for (software engineer, web developer, freelance) instead of whatever the profile row says.
+  // words people search for (software engineer, web developer) instead of whatever the profile row says.
   const title = "Muhammad Faheem Iqbal | Software Engineer & Web Developer";
 
   const description =
-    "Muhammad Faheem Iqbal is a full stack software engineer and web developer (React, Next.js, Node.js), open to remote freelance and full-time work worldwide.";
+    "Muhammad Faheem Iqbal is a full stack software engineer and web developer (React, Next.js, Node.js), building production web platforms and writing about software engineering.";
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -92,17 +92,12 @@ export async function generateMetadata() {
       "Muhammad Fahim Iqbal",
       "Faheem Awan",
       "faheem506pk",
-      "freelance React developer",
-      "freelance Next.js developer",
-      "freelance web developer",
-      "hire React developer",
-      "hire Next.js developer",
-      "remote software engineer",
-      "remote full stack developer",
-      "React developer for hire USA",
-      "Next.js developer for hire UK",
-      "web developer for hire Australia",
-      "full stack developer for hire",
+      "software engineer",
+      "web developer",
+      "React developer",
+      "Next.js developer",
+      "full stack software engineer",
+      "software engineer Islamabad",
       "TypeScript developer",
       "Node.js developer",
       "software engineer portfolio",

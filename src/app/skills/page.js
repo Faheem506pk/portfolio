@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Skills & Expertise",
   description:
-    "Skills of Muhammad Faheem Iqbal: React, Next.js, TypeScript, Node.js, Supabase and Tailwind CSS for production web platforms, built for clients worldwide.",
+    "Skills of Muhammad Faheem Iqbal: React, Next.js, TypeScript, Node.js, Supabase and Tailwind CSS for building production web platforms.",
   path: "/skills",
 });
 

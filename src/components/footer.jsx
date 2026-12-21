@@ -31,7 +31,7 @@ export function Footer() {
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               Full stack developer building production web platforms with React, Next.js and
-              Node.js. Currently open to new work.
+              Node.js.
             </p>
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin className="h-4 w-4 text-primary" />

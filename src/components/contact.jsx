@@ -93,7 +93,7 @@ This message was sent via faheem506pk.dev contact form.`
                <div className="space-y-6">
                   <h3 className="text-2xl font-bold font-display text-foreground">Contact Information</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                     I&apos;m always interested in new opportunities, collaborations, or just a chat about technology.
+                     Happy to connect about software engineering, technology, or my writing.
                      Feel free to reach out via the form or my social channels.
                   </p>
 
