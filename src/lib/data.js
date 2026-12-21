@@ -13,7 +13,7 @@ export const Mydata = {
     Medium: "https://faheem506pk.medium.com/"
   },
   Summary:
-    "Full Stack Developer with over 2 years of professional experience across teams in 3 countries (Pakistan, Austria and the United States), promoted to Software Engineer within 11 months. I build production web platforms with React.js, Next.js, TypeScript, Node.js and Python, and currently work on TabTake, an all-in-one restaurant management system. I write unit and end-to-end tests, automate testing and deployment with CI/CD, and use AI coding agents and LLM APIs to build AI tools and work faster. Passionate about IoT: my smart home project was featured by 3 national media outlets.",
+    "Full Stack Developer with over 2 years of professional experience across teams in 3 countries (Pakistan, Austria and the United States), promoted to Software Engineer within 11 months. I build production web platforms with React.js, Next.js, TypeScript, Node.js and Python. At MicroMerger (Pvt.) Ltd. I currently work on the frontend of TabTake, an all-in-one restaurant management system. I write unit and end-to-end tests, automate testing and deployment with CI/CD, and use AI coding agents and LLM APIs to build AI tools and work faster. Passionate about IoT: my smart home project was featured by 3 national media outlets.",
   Education: {
     Degree: "Bachelor of Science in Information Technology",
     Period: "Oct 2020 – Sep 2024",
@@ -24,7 +24,7 @@ export const Mydata = {
       Company: "MicroMerger (Pvt.) Ltd.",
       Position: "Software Engineer (Full Stack)",
       Location: "Islamabad, Pakistan",
-      Description: "Full stack development with React.js, Next.js, Node.js, Python and the Frappe/ERPNext ecosystem, promoted from Associate Software Engineer. Contributed to 5+ confidential client projects using React.js, Next.js, Redux, Frappe/ERPNext and UI libraries such as Chakra UI. Currently building TabTake, an all-in-one restaurant management system covering online ordering, delivery and collection, QR ordering, reservations, menus and multi-location management — working across the frontend (React.js, Next.js, TypeScript) and backend, building responsive, reusable components from Figma designs and applying SEO best practices.",
+      Description: "Full stack development with React.js, Next.js, Node.js, Python and the Frappe/ERPNext ecosystem, promoted from Associate Software Engineer. Contributed to 5+ confidential client projects using React.js, Next.js, Redux, Frappe/ERPNext and UI libraries such as Chakra UI. Currently working on the frontend of TabTake, an all-in-one restaurant management system covering online ordering, delivery and collection, QR ordering, reservations, menus and multi-location management, using React.js and Next.js to build responsive, reusable components from Figma designs and applying SEO best practices.",
       Duration: "Jan 2026 – Present",
     },
     {
@@ -60,8 +60,8 @@ export const Mydata = {
     {
       id: 9,
       Name: "TabTake",
-      Description: "All-in-one restaurant management system covering online ordering, delivery and collection, QR ordering, table reservations, digital menus, kitchen printing and multi-location management. Built responsive, reusable components from Figma designs across frontend and backend.",
-      Tech: ["React.js", "Next.js", "TypeScript", "Node.js", "Frappe"],
+      Description: "All-in-one restaurant management system covering online ordering, delivery and collection, QR ordering, table reservations, digital menus, kitchen printing and multi-location management. Frontend built with reusable, responsive components from Figma designs. Developed at MicroMerger (Pvt.) Ltd.",
+      Tech: ["React.js", "Next.js"],
       GitHub: "",
       Live: "https://tabtake.com",
       Featured: true,

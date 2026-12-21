@@ -86,7 +86,7 @@ export default function AboutPage() {
         <p className="text-xl text-muted-foreground">
           Muhammad Faheem Iqbal, who goes online as faheem506pk, is a Pakistani full stack software
           engineer from Chakwal, Punjab, now based in Islamabad. His name is also spelled Muhammad
-          Fahim Iqbal, and he is sometimes called Faheem Awan. He works at MicroMerger (Pvt.) Ltd., where he builds
+          Fahim Iqbal, and he is sometimes called Faheem Awan. He works at MicroMerger (Pvt.) Ltd., where he works on the frontend of
           TabTake, a restaurant management system covering online ordering, delivery and
           collection, QR ordering, reservations, menus and multi-location support.
         </p>

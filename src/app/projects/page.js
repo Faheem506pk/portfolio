@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Projects & Portfolio",
   description:
-    "Projects by Muhammad Faheem Iqbal: web apps built with React, Next.js, TypeScript and Node.js, including the TabTake restaurant management system.",
+    "Projects by Muhammad Faheem Iqbal: web apps built with React and Next.js, including frontend work on TabTake at MicroMerger.",
   path: "/projects",
 });
 
