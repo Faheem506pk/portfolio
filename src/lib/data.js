@@ -58,6 +58,16 @@ export const Mydata = {
   ],
   Projects: [
     {
+      id: 11,
+      Name: "Basti Khoj",
+      Description: "Free map of Chakwal, Pakistan in English and Urdu. Browse mohallas, union councils and 151 census blocks with population figures, search places and services such as hospitals, schools and mosques, and install it as an app.",
+      Tech: ["Next.js", "React", "Maps", "PWA", "Urdu (RTL)"],
+      GitHub: "",
+      Live: "https://bastikhoj.vercel.app",
+      Featured: true,
+      Year: "2026"
+    },
+    {
       id: 9,
       Name: "TabTake",
       Description: "All-in-one restaurant management system covering online ordering, delivery and collection, QR ordering, table reservations, digital menus, kitchen printing and multi-location management. Worked across the frontend and backend, including building APIs and responsive components from Figma designs. Developed at MicroMerger (Pvt.) Ltd.",
