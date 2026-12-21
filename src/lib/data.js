@@ -68,6 +68,16 @@ export const Mydata = {
       Year: "2026"
     },
     {
+      id: 10,
+      Name: "Liquid Ether",
+      Description: "Interactive WebGL fluid simulation built with Three.js. It reacts to mouse and touch, drifts on its own when idle, and pauses when off screen to save power.",
+      Tech: ["JavaScript", "Three.js", "WebGL"],
+      GitHub: "https://github.com/Faheem506pk/liquid-Ether",
+      Live: "https://liquidetherdemo.vercel.app/",
+      Featured: false,
+      Year: "2025"
+    },
+    {
       id: 1,
       Name: "PeekGamer",
       Description: "Game discovery platform with SSR, advanced search/filter, custom dark UI, and favorites saved via localStorage.",
