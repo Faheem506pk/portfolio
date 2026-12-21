@@ -398,24 +398,31 @@ body {
 .markdown-body .hljs-emphasis { font-style: italic; }
 .markdown-body .hljs-strong { font-weight: 700; }
 
-/* Big screens: scale the whole interface with the screen. Without this, a 4K or ultrawide monitor shows a narrow
-   strip of content in the middle with a lot of empty space. Everything is sized in rem (type, spacing and the
-   87.5rem container), so raising the root size scales the layout together and keeps about 75% of the width in use. */
-@media (width >= 1920px) {
+/* Very big screens only: scale the interface so a 4K or 8K monitor does not show a small strip of content. Nothing
+   changes below 2560px wide, so laptops and 1080p and 1440p monitors keep the normal size (the first version scaled
+   from 1920px and made everything look zoomed in). Everything is sized in rem, so the root size scales the whole
+   layout together. */
+@media (width >= 2560px) {
   html { font-size: 112.5%; }
 }
-@media (width >= 2560px) {
+@media (width >= 3200px) {
   html { font-size: 137.5%; }
 }
-@media (width >= 3200px) {
-  html { font-size: 175%; }
-}
 @media (width >= 3840px) {
-  html { font-size: 200%; }
+  html { font-size: 162.5%; }
 }
 @media (width >= 5120px) {
-  html { font-size: 275%; }
+  html { font-size: 225%; }
 }
 @media (width >= 7000px) {
-  html { font-size: 400%; }
+  html { font-size: 325%; }
+}
+
+/* Short laptop screens (for example 1366x768 or 1536x864 with the browser toolbar): shrink the root size a little so
+   a section still fits the visible height. Wide and tall screens keep the normal size. */
+@media (width >= 1024px) and (height <= 820px) {
+  html { font-size: 93.75%; }
+}
+@media (width >= 1024px) and (height <= 700px) {
+  html { font-size: 87.5%; }
 }

@@ -14,7 +14,7 @@ import { Mydata } from "@/lib/data"
 
 const RECIPIENT_EMAIL = "faheemiqbalm@gmail.com"
 
-export function Contact() {
+export function Contact({ isPage = false }) {
    const formRef = React.useRef(null)
    const [feedback, setFeedback] = React.useState(null)
 
@@ -60,13 +60,13 @@ This message was sent via faheem506pk.dev contact form.`
    }
 
    return (
-      <section id="contact" className="relative container py-12 md:py-24 lg:py-32">
+      <section id="contact" className={isPage ? "relative container py-12 md:py-24 lg:py-32" : "relative container py-12 md:py-16 lg:py-10 lg:min-h-[calc(100svh-4rem)] lg:flex lg:flex-col lg:justify-center"}>
          {/* Spotlight Background */}
          <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none mix-blend-screen">
             <div className="w-[1000px] h-[800px] bg-primary/10 blur-[150px] rounded-full translate-y-1/4 text-transparent" />
          </div>
 
-         <div className="relative flex flex-col items-center gap-4 text-center mb-16 z-10">
+         <div className={`relative flex flex-col items-center gap-4 text-center z-10 ${isPage ? "mb-16" : "mb-10 lg:mb-8"}`}>
             <motion.div
                initial={{ opacity: 0, scale: 0.9 }}
                whileInView={{ opacity: 1, scale: 1 }}

@@ -176,7 +176,7 @@ export function Hero() {
   }
 
   return (
-    <section id="home" ref={heroRef} className="relative min-h-[calc(100vh-4rem)] w-full py-12 md:py-24 lg:py-32 flex items-center justify-center">
+    <section id="home" ref={heroRef} className="relative min-h-[calc(100svh-4rem)] w-full py-10 md:py-14 lg:py-8 flex items-center justify-center">
       {/* Interactive WebGL ether — the hero's one authored moment. */}
       <LiquidEtherLazy className="absolute inset-0 z-0 h-full w-full" />
 
@@ -194,18 +194,18 @@ export function Hero() {
       />
 
       <div className="container relative z-10 px-4 md:px-6">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-10 items-center">
 
           {/* Left Column: Text Content */}
           <motion.div
             variants={container}
             initial="hidden"
             animate="show"
-            className="flex flex-col gap-6"
+            className="flex flex-col gap-5 lg:gap-4"
           >
 
 
-            <motion.h1 variants={item} className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+            <motion.h1 variants={item} className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[clamp(3rem,min(5vw,9.5vh),4.75rem)]">
               Hi, I&apos;m <span className="text-primary">{profile.Name}</span>
             </motion.h1>
 
@@ -213,7 +213,7 @@ export function Hero() {
               <h2 className="text-xl sm:text-2xl font-medium text-muted-foreground">
                 <span className="text-primary">&lt;Dev&gt;</span> {profile.Role} <span className="text-primary">/&gt;</span>
               </h2>
-              <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+              <p className="max-w-[600px] text-base leading-relaxed text-muted-foreground lg:text-[0.9375rem] xl:text-base">
                 {experienceYears
                   ? profile.Summary?.replace(/over \d+ year(s?)/, `over ${experienceYears} year${experienceYears > 1 ? 's' : ''}`)
                   : profile.Summary}
@@ -271,7 +271,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex items-center justify-center lg:justify-end"
           >
-            <div className="relative group w-full max-w-sm sm:max-w-md xl:max-w-lg 2xl:max-w-xl" data-hero-card>
+            <div className="relative group w-full max-w-sm sm:max-w-md lg:max-w-none lg:w-[min(100%,26rem,calc(100svh-19rem))] xl:w-[min(100%,30rem,calc(100svh-19rem))]" data-hero-card>
               {/* Red glow behind the card */}
               <div className="absolute -inset-4 rounded-xl bg-primary/10 blur-2xl group-hover:bg-primary/20 transition-all duration-500" />
 
@@ -290,7 +290,7 @@ export function Hero() {
                           alt="Muhammad Faheem Iqbal"
                           fill
                           priority
-                          sizes="(min-width: 1536px) 704px, (min-width: 1280px) 512px, (min-width: 640px) 448px, 90vw"
+                          sizes="(min-width: 1024px) 480px, (min-width: 640px) 448px, 90vw"
                           className="object-cover"
                         />
                       ) : (

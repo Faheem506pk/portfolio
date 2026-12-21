@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function AchievementsPage() {
   return (
     <PageWrapper title="Awards & Recognitions">
-      <Achievements />
+      <Achievements isPage />
     </PageWrapper>
   );
 }

@@ -29,7 +29,7 @@ const getTypeColor = (type) => {
   }
 }
 
-export function Achievements() {
+export function Achievements({ isPage = false }) {
   const [achievements, setAchievements] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -54,7 +54,7 @@ export function Achievements() {
   if (!loading && achievements.length === 0) return null
 
   return (
-    <section id="achievements" className="container py-12 md:py-24 lg:py-32">
+    <section id="achievements" className={isPage ? "container py-12 md:py-24 lg:py-32" : "container py-12 md:py-16 lg:py-10 lg:min-h-[calc(100svh-4rem)] lg:flex lg:flex-col lg:justify-center"}>
       {loading ? (
         <div className="flex justify-center p-24">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -66,7 +66,7 @@ export function Achievements() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="flex flex-col items-center gap-4 text-center mb-16"
+            className={`flex flex-col items-center gap-4 text-center ${isPage ? "mb-16" : "mb-10 lg:mb-8"}`}
           >
             <h2 className="font-display text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl border-b-4 border-primary pb-2">
               Achievements & Media

@@ -15,7 +15,7 @@ export default function ContactPage() {
       <div className="prose dark:prose-invert max-w-none mb-8">
         <p className="text-xl text-muted-foreground">Have a question or want to connect? I'd love to hear from you.</p>
       </div>
-      <Contact />
+      <Contact isPage />
     </PageWrapper>
   );
 }

@@ -3,6 +3,7 @@
 import * as React from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
+import Link from "next/link"
 import { ExternalLink, Github, Code2, Loader2 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { supabase } from "@/lib/supabase"
@@ -50,14 +51,14 @@ export function Projects({ isPage = false }) {
   }
 
   return (
-    <section id="projects" className={isPage ? "w-full" : "relative container py-12 md:py-24 lg:py-32"}>
+    <section id="projects" className={isPage ? "w-full" : "relative container py-12 md:py-16 lg:py-10 lg:min-h-[calc(100svh-4rem)] lg:flex lg:flex-col lg:justify-center"}>
       {!isPage && (
         <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none mix-blend-screen">
           <div className="w-[800px] h-[800px] bg-primary/10 blur-[140px] rounded-full translate-y-1/4 text-transparent" />
         </div>
       )}
       {!isPage && (
-        <div className="relative flex flex-col items-center gap-4 text-center mb-16 z-10">
+        <div className="relative flex flex-col items-center gap-4 text-center mb-10 lg:mb-8 z-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -75,7 +76,7 @@ export function Projects({ isPage = false }) {
       )}
 
       <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 z-10">
-        {projects.map((project, index) => (
+        {(isPage ? projects : projects.slice(0, 3)).map((project, index) => (
           <motion.div
             key={project.id}
             initial={{ opacity: 0, y: 20 }}
@@ -84,7 +85,7 @@ export function Projects({ isPage = false }) {
             viewport={{ once: true }}
           >
             <Card className="h-full pt-0 flex flex-col overflow-hidden border border-border hover:border-primary/50 hover:shadow-[0_4px_20px_-4px_color-mix(in_oklch,var(--primary)_15%,transparent)] transition-all duration-300 group bg-card/80 backdrop-blur-xl">
-              <div className="relative aspect-[2/1] w-full overflow-hidden bg-black/50 flex items-center justify-center group-hover:bg-primary/5 transition-colors">
+              <div className={`relative w-full overflow-hidden bg-black/50 ${isPage ? "aspect-[2/1]" : "aspect-[2/1] lg:aspect-[5/2]"} flex items-center justify-center group-hover:bg-primary/5 transition-colors`}>
                 {project.images && project.images.length > 0 ? (
                   <ProjectCarousel
                     images={project.images}
@@ -118,7 +119,7 @@ export function Projects({ isPage = false }) {
               </CardHeader>
 
               <CardContent className="flex-grow">
-                <p className="text-muted-foreground text-sm leading-relaxed">
+                <p className={`text-muted-foreground text-sm leading-relaxed ${isPage ? "" : "lg:line-clamp-3"}`}>
                   {project.description}
                 </p>
               </CardContent>
@@ -153,6 +154,14 @@ export function Projects({ isPage = false }) {
           </div>
         )}
       </div>
+
+      {!isPage && projects.length > 3 && (
+        <div className="relative z-10 mt-8 flex justify-center">
+          <Button variant="outline" className="min-h-10 border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground" asChild>
+            <Link href="/projects">View all {projects.length} projects</Link>
+          </Button>
+        </div>
+      )}
     </section>
   )
 }

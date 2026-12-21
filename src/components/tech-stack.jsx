@@ -56,7 +56,7 @@ function TechLogo({ tech }) {
 
 export function TechStack() {
   return (
-    <section className="container py-20 md:py-28">
+    <section className="container py-12 md:py-16 lg:py-10 lg:min-h-[calc(100svh-4rem)] lg:flex lg:flex-col lg:justify-center">
       <div className="mb-12 max-w-2xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Stack</p>
         <h2 className="sign mt-3 text-3xl md:text-4xl">Technologies I build with</h2>
