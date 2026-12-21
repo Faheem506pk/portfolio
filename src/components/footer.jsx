@@ -66,7 +66,7 @@ export function Footer() {
                 rel="noreferrer"
                 className="flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-4 w-4" aria-hidden="true" />
                 {label}
               </a>
             ))}

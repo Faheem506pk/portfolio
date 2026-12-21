@@ -13,7 +13,8 @@ import { CountUp } from "@/components/count-up"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { LiquidEther } from "@/components/liquid-ether"
+import { LiquidEtherLazy } from "@/components/liquid-ether-lazy"
+import Image from "next/image"
 import { Mydata } from "@/lib/data"
 
 export function Hero() {
@@ -177,7 +178,7 @@ export function Hero() {
   return (
     <section id="home" ref={heroRef} className="relative min-h-[calc(100vh-4rem)] w-full py-12 md:py-24 lg:py-32 flex items-center justify-center">
       {/* Interactive WebGL ether — the hero's one authored moment. */}
-      <LiquidEther className="absolute inset-0 z-0 h-full w-full" />
+      <LiquidEtherLazy className="absolute inset-0 z-0 h-full w-full" />
 
       {/* Scrim: keeps the text column readable over the fluid, and blends the
           canvas into the section below instead of ending on a hard edge. */}
@@ -256,7 +257,7 @@ export function Hero() {
                 <Linkedin className="h-6 w-6" />
               </a>
               <a href={profile.Socials?.Medium || Mydata.Socials.Medium} target="_blank" rel="noreferrer" aria-label="Medium blog" className="hover:text-primary transition-colors">
-                <SiMedium className="h-6 w-6" />
+                <SiMedium className="h-6 w-6" aria-hidden="true" />
               </a>
               <a href={`mailto:${profile.Email}`} aria-label="Email" className="hover:text-primary transition-colors">
                 <Mail className="h-6 w-6" />
@@ -280,14 +281,28 @@ export function Hero() {
                   <div className="relative aspect-square overflow-hidden bg-muted">
                     {/* Image with Grayscale Filter */}
                     <div className="absolute inset-0 flex h-full w-full items-center justify-center bg-muted text-muted-foreground transition-transform duration-500 hover:scale-[1.03]">
-                      {profile.ImageUrl ? (
-                        <img
+                      {/* Priority: this photo is the largest thing above the fold, so it must not wait in line.
+                          next/image resizes it and serves a modern format. Unknown hosts fall back to a plain img. */}
+                      {!profile.ImageUrl ? (
+                        <span className="text-4xl font-display opacity-20">&lt; /&gt;</span>
+                      ) : profile.ImageUrl.startsWith("/") || profile.ImageUrl.includes(".supabase.co/") ? (
+                        <Image
                           src={profile.ImageUrl}
-                          alt="Profile"
-                          className="object-cover w-full h-full"
+                          alt="Muhammad Faheem Iqbal"
+                          fill
+                          priority
+                          sizes="(min-width: 448px) 448px, 90vw"
+                          className="object-cover"
                         />
                       ) : (
-                        <span className="text-4xl font-display opacity-20">&lt; /&gt;</span>
+                        <img
+                          src={profile.ImageUrl}
+                          alt="Muhammad Faheem Iqbal"
+                          width={448}
+                          height={448}
+                          fetchPriority="high"
+                          className="object-cover w-full h-full"
+                        />
                       )}
                     </div>
                   </div>
