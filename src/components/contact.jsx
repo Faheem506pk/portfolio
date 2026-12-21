@@ -104,7 +104,7 @@ This message was sent via faheem506pk.dev contact form.`
                         </div>
                         <div>
                            <p className="text-sm font-medium text-muted-foreground">Email</p>
-                           <a href={`mailto:${Mydata.Email}`} className="text-foreground font-semibold hover:text-primary transition-colors">{Mydata.Email}</a>
+                           <a href={`mailto:${Mydata.Email}`} className="inline-flex min-h-10 items-center text-foreground font-semibold hover:text-primary transition-colors">{Mydata.Email}</a>
                         </div>
                      </div>
 
@@ -114,7 +114,7 @@ This message was sent via faheem506pk.dev contact form.`
                         </div>
                         <div>
                            <p className="text-sm font-medium text-muted-foreground">Phone</p>
-                           <a href="tel:+923325194976" className="text-foreground font-semibold hover:text-primary transition-colors">+92 332 5194976</a>
+                           <a href="tel:+923325194976" className="inline-flex min-h-10 items-center text-foreground font-semibold hover:text-primary transition-colors">+92 332 5194976</a>
                         </div>
                      </div>
 
@@ -124,7 +124,7 @@ This message was sent via faheem506pk.dev contact form.`
                         </div>
                         <div>
                            <p className="text-sm font-medium text-muted-foreground">WhatsApp</p>
-                           <a href="https://wa.me/923325194976" target="_blank" rel="noreferrer" className="text-foreground font-semibold hover:text-primary transition-colors">Start a Chat</a>
+                           <a href="https://wa.me/923325194976" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center text-foreground font-semibold hover:text-primary transition-colors">Start a Chat</a>
                         </div>
                      </div>
 

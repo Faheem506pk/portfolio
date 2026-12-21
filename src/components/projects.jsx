@@ -123,25 +123,23 @@ export function Projects({ isPage = false }) {
                 </p>
               </CardContent>
 
-              <CardFooter className="gap-0 pt-0 overflow-hidden">
-                <div className="flex w-full gap-0 relative">
-                  <div className={`transition-all duration-300 ease-out ${project.github_url ? 'w-full group-hover:w-1/2' : 'w-full'}`}>
-                    {project.live_url && (
-                      <Button size="sm" className="w-full gap-2 bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                        <a href={project.live_url} target="_blank" rel="noreferrer">
-                          <ExternalLink className="h-4 w-4" /> Live Demo
-                        </a>
-                      </Button>
-                    )}
-                  </div>
+              <CardFooter className="pt-0">
+                {/* Both buttons are always visible. They used to appear only on hover, which hid the code link
+                    from touch screens and keyboard users. */}
+                <div className="flex w-full flex-wrap gap-2">
+                  {project.live_url && (
+                    <Button size="sm" className="min-h-10 flex-1 gap-2 bg-primary text-primary-foreground hover:bg-primary/90" asChild>
+                      <a href={project.live_url} target="_blank" rel="noreferrer">
+                        <ExternalLink className="h-4 w-4" /> Live Demo
+                      </a>
+                    </Button>
+                  )}
                   {project.github_url && (
-                    <div className="w-0 group-hover:w-1/2 opacity-0 group-hover:opacity-100 overflow-hidden transition-all duration-300 ease-out group-hover:ml-2">
-                      <Button variant="outline" size="sm" className="w-full gap-2 border-border hover:bg-white/5 whitespace-nowrap" asChild>
-                        <a href={project.github_url} target="_blank" rel="noreferrer">
-                          <Github className="h-4 w-4" /> Code
-                        </a>
-                      </Button>
-                    </div>
+                    <Button variant="outline" size="sm" className="min-h-10 flex-1 gap-2 whitespace-nowrap border-border hover:bg-white/5" asChild>
+                      <a href={project.github_url} target="_blank" rel="noreferrer">
+                        <Github className="h-4 w-4" /> Code
+                      </a>
+                    </Button>
                   )}
                 </div>
               </CardFooter>
