@@ -1,18 +1,25 @@
 "use server";
 
 import { unstable_noStore as noStore } from "next/cache";
+import { getAdminUser } from "@/lib/require-user";
+import { assertPublicUrl, safeFetchText } from "@/lib/safe-fetch";
 
 export async function fetchMetadata(url) {
   noStore(); // Disable caching for this action
 
-  if (!url) return { error: "URL is required" };
+  if (!(await getAdminUser())) return { error: "Please sign in again." };
+  if (!url || typeof url !== "string" || url.length > 2048) return { error: "URL is required" };
 
   try {
-    const isYouTube = url.includes("youtube.com") || url.includes("youtu.be");
+    const parsed = await assertPublicUrl(url);
+    const host = parsed.hostname.replace(/^www\./, "");
+    const isYouTube = host === "youtube.com" || host === "m.youtube.com" || host === "youtu.be";
 
     if (isYouTube) {
       // Use noembed.com for easy YouTube metadata
-      const response = await fetch(`https://noembed.com/embed?url=${url}`);
+      const response = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(parsed.toString())}`, {
+        signal: AbortSignal.timeout(8000),
+      });
       const data = await response.json();
 
       if (data.error) throw new Error(data.error);
@@ -28,12 +35,11 @@ export async function fetchMetadata(url) {
       };
     } else {
       // Generic scraping for OG tags
-      const response = await fetch(url, {
+      const html = await safeFetchText(parsed.toString(), {
         headers: {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
         },
       });
-      const html = await response.text();
 
       // Simple regex to find meta tags.
       const getMeta = (prop) => {

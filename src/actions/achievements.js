@@ -2,6 +2,7 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
+import { getAdminUser, UNAUTHORIZED } from "@/lib/require-user";
 
 // Use the SECRET KEY to bypass RLS for admin operations
 const getSupabaseAdmin = () => {
@@ -14,6 +15,7 @@ const getSupabaseAdmin = () => {
 };
 
 export async function saveAchievementAction(formData, id = null) {
+  if (!(await getAdminUser())) return UNAUTHORIZED;
   try {
     const supabase = getSupabaseAdmin();
 
@@ -52,6 +54,7 @@ export async function saveAchievementAction(formData, id = null) {
 }
 
 export async function deleteAchievementAction(id) {
+  if (!(await getAdminUser())) return UNAUTHORIZED;
   try {
     const supabase = getSupabaseAdmin();
     const { error } = await supabase.from("achievements").delete().eq("id", id);

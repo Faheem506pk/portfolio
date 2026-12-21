@@ -2,6 +2,7 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
+import { getAdminUser, UNAUTHORIZED } from "@/lib/require-user";
 
 const getSupabaseAdmin = () => {
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SECRET_KEY, {
@@ -13,6 +14,7 @@ const getSupabaseAdmin = () => {
 };
 
 export async function saveExperienceAction(formData, id = null) {
+  if (!(await getAdminUser())) return UNAUTHORIZED;
   try {
     const supabase = getSupabaseAdmin();
 
@@ -49,6 +51,7 @@ export async function saveExperienceAction(formData, id = null) {
 }
 
 export async function deleteExperienceAction(id) {
+  if (!(await getAdminUser())) return UNAUTHORIZED;
   try {
     const supabase = getSupabaseAdmin();
     const { error } = await supabase.from("experience").delete().eq("id", id);
