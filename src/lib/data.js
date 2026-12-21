@@ -132,7 +132,7 @@ export const Mydata = {
       Name: "Filmtwine",
       Description: "Movie discovery site that suggests films from a plain sentence like \"cozy movie for a rainy night\" or \"best 90s action comedy\". Filters by genre, year, rating and language, with trailers, cast, a saved watchlist and server-rendered SEO pages.",
       Tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TMDB API"],
-      GitHub: "https://github.com/Faheem506pk/cinematic_vistas",
+      GitHub: "https://github.com/Faheem506pk/filmtwine",
       Live: "https://filmtwine.vercel.app",
       Featured: false,
       Year: "2026"
